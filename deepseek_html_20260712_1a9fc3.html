@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Спокойствие • Паническая атака</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(160deg, #E0F7FA 0%, #B3E5FC 50%, #81D4FA 100%);
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            color: #0A3A5A;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.4;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        #app {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 20px;
+            background: rgba(255, 255, 255, 0.75);
+            border-radius: 36px;
+            padding: 28px 20px;
+            box-shadow: 0 20px 40px rgba(2, 119, 189, 0.12), 0 8px 20px rgba(0,0,0,0.05);
+            animation: appear 0.5s ease;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        @keyframes appear {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            color: #0277BD;
+            line-height: 1.2;
+            margin-bottom: -4px;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: #0A3A5A;
+            opacity: 0.8;
+            max-width: 280px;
+            font-weight: 450;
+            line-height: 1.5;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            background: linear-gradient(135deg, #29B6F6, #0288D1);
+            color: white;
+            border: none;
+            border-radius: 60px;
+            padding: 18px 20px;
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 10px 25px rgba(2, 136, 209, 0.25);
+            text-align: center;
+            white-space: nowrap;
+            min-height: 62px;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+            box-shadow: 0 5px 15px rgba(2,136,209,0.2);
+            opacity: 0.9;
+        }
+
+        .btn.secondary {
+            background: rgba(255, 255, 255, 0.85);
+            color: #0277BD;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+            border: 1px solid rgba(255,255,255,0.9);
+            font-weight: 600;
+        }
+
+        .btn.secondary:active {
+            background: rgba(255,255,255,0.95);
+        }
+
+        .icon-btn {
+            background: rgba(255, 255, 255, 0.7);
+            border: none;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            cursor: pointer;
+            color: #0277BD;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.04);
+            transition: 0.2s;
+            align-self: flex-start;
+            margin-bottom: -8px;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .icon-btn:active {
+            background: rgba(255,255,255,0.9);
+            transform: scale(0.93);
+        }
+
+        /* Дыхательный круг */
+        .breath-wrapper {
+            position: relative;
+            width: 44vmin;
+            height: 44vmin;
+            max-width: 180px;
+            max-height: 180px;
+            min-width: 130px;
+            min-height: 130px;
+            margin: 4px 0 4px;
+        }
+
+        .breath-circle {
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 30%, rgba(41, 182, 246, 0.5), rgba(2, 119, 189, 0.2));
+            border-radius: 50%;
+            box-shadow: 0 0 40px rgba(41, 182, 246, 0.4), inset 0 0 20px rgba(255,255,255,0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            will-change: transform;
+        }
+
+        .breath-timer {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #0A3A5A;
+            background: rgba(255,255,255,0.75);
+            border-radius: 50%;
+            width: 72px;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+        }
+
+        .phase-text {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #0277BD;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-top: 4px;
+        }
+
+        .cycle-counter {
+            font-size: 0.95rem;
+            font-weight: 500;
+            opacity: 0.75;
+            margin-top: -8px;
+        }
+
+        /* ---------- 5-4-3-2-1 обновлённый ---------- */
+        .grounding-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .steps-numbers {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .step-num {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: rgba(255,255,255,0.7);
+            color: #0277BD;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            border: none;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .step-num.active-step {
+            background: #0288D1;
+            color: white;
+            transform: scale(1.1);
+            box-shadow: 0 6px 18px rgba(2,136,209,0.3);
+        }
+
+        .step-num.done-step {
+            background: #B3E5FC;
+            color: #01579B;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .step-num.future-step {
+            cursor: default;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .instruction-box {
+            width: 100%;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 24px 18px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 500;
+            line-height: 1.5;
+            color: #0A3A5A;
+            box-shadow: 0 8px 20px rgba(2,119,189,0.06);
+            word-break: break-word;
+        }
+
+        .instruction-box strong {
+            color: #01579B;
+            font-weight: 700;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 400px) {
+            .screen {
+                padding: 24px 16px;
+                gap: 16px;
+            }
+            h1 {
+                font-size: 1.9rem;
+            }
+            .breath-wrapper {
+                width: 46vmin;
+                height: 46vmin;
+                min-width: 120px;
+                min-height: 120px;
+            }
+            .breath-timer {
+                font-size: 2.2rem;
+                width: 64px;
+                height: 64px;
+            }
+            .step-num {
+                width: 40px;
+                height: 40px;
+                font-size: 1.3rem;
+            }
+            .instruction-box {
+                font-size: 1.1rem;
+                padding: 20px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <!-- Главный экран -->
+        <div id="home" class="screen active">
+            <h1>🌊 Всё хорошо</h1>
+            <p class="subtitle">Это безопасно. Это скоро пройдёт.<br>Выберите способ вернуть контроль.</p>
+            <button class="btn" id="goBreathing">🧘 Дыхание «Квадрат»</button>
+            <button class="btn secondary" id="goGrounding">🌿 Техника 5-4-3-2-1</button>
+        </div>
+
+        <!-- Дыхание -->
+        <div id="breathing" class="screen">
+            <button class="icon-btn" id="backFromBreath">←</button>
+            <h1>Дыхание «Квадрат»</h1>
+            <p class="subtitle">Следите за кругом и дышите вместе с ним</p>
+            <div class="breath-wrapper">
+                <div class="breath-circle" id="breathCircle">
+                    <span class="breath-timer" id="breathTimer">4</span>
+                </div>
+            </div>
+            <div class="phase-text" id="phaseLabel">Вдох</div>
+            <div class="cycle-counter" id="cycleCounter">Цикл 1 из 4</div>
+            <button class="btn" id="toggleBreathBtn">▶ Начать</button>
+        </div>
+
+        <!-- 5-4-3-2-1 -->
+        <div id="grounding" class="screen">
+            <button class="icon-btn" id="backFromGround">←</button>
+            <h1>5-4-3-2-1</h1>
+            <div class="grounding-container">
+                <div class="steps-numbers" id="stepNumbers">
+                    <span class="step-num active-step" data-step="0">5</span>
+                    <span class="step-num future-step" data-step="1">4</span>
+                    <span class="step-num future-step" data-step="2">3</span>
+                    <span class="step-num future-step" data-step="3">2</span>
+                    <span class="step-num future-step" data-step="4">1</span>
+                </div>
+                <div class="instruction-box" id="groundingText">
+                    Назовите <strong>5 вещей</strong>, которые вы ВИДИТЕ.
+                </div>
+                <button class="btn" id="nextGroundStep">Продолжить</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const homeScreen = document.getElementById('home');
+            const breathScreen = document.getElementById('breathing');
+            const groundScreen = document.getElementById('grounding');
+
+            // Навигация
+            document.getElementById('goBreathing').addEventListener('click', () => switchScreen('breathing'));
+            document.getElementById('goGrounding').addEventListener('click', () => switchScreen('grounding'));
+            document.getElementById('backFromBreath').addEventListener('click', () => switchScreen('home'));
+            document.getElementById('backFromGround').addEventListener('click', () => switchScreen('home'));
+
+            function switchScreen(id) {
+                [homeScreen, breathScreen, groundScreen].forEach(s => s.classList.remove('active'));
+                if (id === 'home') {
+                    homeScreen.classList.add('active');
+                    stopBreathing();
+                    resetGrounding();
+                } else if (id === 'breathing') {
+                    breathScreen.classList.add('active');
+                    stopBreathing();
+                    resetBreathUI();
+                } else if (id === 'grounding') {
+                    groundScreen.classList.add('active');
+                    resetGrounding();
+                }
+            }
+
+            // ---------- Дыхание ----------
+            const breathCircle = document.getElementById('breathCircle');
+            const breathTimerEl = document.getElementById('breathTimer');
+            const phaseLabel = document.getElementById('phaseLabel');
+            const cycleCounter = document.getElementById('cycleCounter');
+            const toggleBtn = document.getElementById('toggleBreathBtn');
+
+            let breathInterval = null;
+            let countdownInterval = null;
+            let currentPhase = 0;
+            let currentCycle = 0;
+            const TOTAL_CYCLES = 4;
+            const PHASE_SEC = 4;
+            const phases = ['Вдох', 'Задержка', 'Выдох', 'Задержка'];
+
+            function stopBreathing() {
+                if (breathInterval) {
+                    clearInterval(breathInterval);
+                    breathInterval = null;
+                }
+                if (countdownInterval) {
+                    clearInterval(countdownInterval);
+                    countdownInterval = null;
+                }
+            }
+
+            function resetBreathUI() {
+                stopBreathing();
+                breathCircle.style.transition = 'none';
+                breathCircle.style.transform = 'scale(1)';
+                breathTimerEl.textContent = PHASE_SEC;
+                phaseLabel.textContent = 'Готовы';
+                cycleCounter.textContent = `Цикл 1 из ${TOTAL_CYCLES}`;
+                toggleBtn.textContent = '▶ Начать';
+                toggleBtn.classList.remove('secondary');
+                currentPhase = 0;
+                currentCycle = 0;
+            }
+
+            function applyPhase(phase, secondsLeft = PHASE_SEC) {
+                if (phase === 0) {
+                    breathCircle.style.transition = 'none';
+                    breathCircle.style.transform = 'scale(1)';
+                    void breathCircle.offsetWidth;
+                    breathCircle.style.transition = `transform ${PHASE_SEC}s cubic-bezier(0.4, 0.0, 0.2, 1)`;
+                    breathCircle.style.transform = 'scale(1.55)';
+                } else if (phase === 1) {
+                    breathCircle.style.transition = 'none';
+                    breathCircle.style.transform = 'scale(1.55)';
+                } else if (phase === 2) {
+                    breathCircle.style.transition = 'none';
+                    breathCircle.style.transform = 'scale(1.55)';
+                    void breathCircle.offsetWidth;
+                    breathCircle.style.transition = `transform ${PHASE_SEC}s cubic-bezier(0.4, 0.0, 0.2, 1)`;
+                    breathCircle.style.transform = 'scale(1)';
+                } else if (phase === 3) {
+                    breathCircle.style.transition = 'none';
+                    breathCircle.style.transform = 'scale(1)';
+                }
+
+                phaseLabel.textContent = phases[phase];
+                breathTimerEl.textContent = secondsLeft;
+            }
+
+            function startCountdown(seconds) {
+                if (countdownInterval) clearInterval(countdownInterval);
+                let remaining = seconds;
+                breathTimerEl.textContent = remaining;
+                countdownInterval = setInterval(() => {
+                    remaining--;
+                    if (remaining < 0) remaining = 0;
+                    breathTimerEl.textContent = remaining;
+                    if (remaining <= 0) {
+                        clearInterval(countdownInterval);
+                        countdownInterval = null;
+                    }
+                }, 1000);
+            }
+
+            function nextPhase() {
+                currentPhase = (currentPhase + 1) % 4;
+                if (currentPhase === 0) {
+                    currentCycle++;
+                    if (currentCycle > TOTAL_CYCLES) {
+                        stopBreathing();
+                        breathCircle.style.transition = 'none';
+                        breathCircle.style.transform = 'scale(1)';
+                        breathTimerEl.textContent = '✓';
+                        phaseLabel.textContent = 'Отлично!';
+                        cycleCounter.textContent = 'Вы справились';
+                        toggleBtn.textContent = '🔄 Заново';
+                        toggleBtn.classList.add('secondary');
+                        return;
+                    }
+                    cycleCounter.textContent = `Цикл ${currentCycle} из ${TOTAL_CYCLES}`;
+                }
+
+                applyPhase(currentPhase, PHASE_SEC);
+                startCountdown(PHASE_SEC);
+            }
+
+            function startBreathing() {
+                stopBreathing();
+                toggleBtn.textContent = '⏹ Остановить';
+                toggleBtn.classList.remove('secondary');
+                currentCycle = 0;
+                currentPhase = -1;
+                cycleCounter.textContent = `Цикл 1 из ${TOTAL_CYCLES}`;
+                nextPhase();
+                breathInterval = setInterval(nextPhase, PHASE_SEC * 1000);
+            }
+
+            toggleBtn.addEventListener('click', () => {
+                if (breathInterval) {
+                    stopBreathing();
+                    resetBreathUI();
+                } else if (toggleBtn.textContent.includes('Заново')) {
+                    resetBreathUI();
+                    startBreathing();
+                } else {
+                    startBreathing();
+                }
+            });
+
+            // ---------- 5-4-3-2-1 ----------
+            const stepNumbers = document.querySelectorAll('#stepNumbers .step-num');
+            const groundingText = document.getElementById('groundingText');
+            const nextBtn = document.getElementById('nextGroundStep');
+
+            const steps = [
+                'Назовите <strong>5 вещей</strong>, которые вы ВИДИТЕ.',
+                'Назовите <strong>4 вещи</strong>, которые можно ПОТРОГАТЬ.',
+                'Назовите <strong>3 звука</strong>, которые вы СЛЫШИТЕ.',
+                'Назовите <strong>2 запаха</strong>, которые ЧУВСТВУЕТЕ.',
+                'Назовите <strong>1 вкус</strong>, который ощущаете или помните.'
+            ];
+            let currentStep = 0;
+
+            function resetGrounding() {
+                currentStep = 0;
+                updateGroundingUI();
+                nextBtn.textContent = 'Продолжить';
+                nextBtn.classList.remove('secondary');
+                nextBtn.classList.remove('hidden');
+            }
+
+            function updateGroundingUI() {
+                stepNumbers.forEach((num, idx) => {
+                    num.classList.remove('active-step', 'done-step', 'future-step');
+                    if (idx < currentStep) {
+                        num.classList.add('done-step');
+                    } else if (idx === currentStep && currentStep < steps.length) {
+                        num.classList.add('active-step');
+                    } else {
+                        num.classList.add('future-step');
+                    }
+                });
+
+                if (currentStep < steps.length) {
+                    groundingText.innerHTML = steps[currentStep];
+                } else {
+                    groundingText.innerHTML = '✨ Прекрасно. Сделайте глубокий вдох и выдох.';
+                    nextBtn.textContent = 'Готово';
+                    nextBtn.classList.add('secondary');
+                    stepNumbers.forEach(num => {
+                        num.classList.remove('active-step', 'future-step');
+                        num.classList.add('done-step');
+                    });
+                }
+            }
+
+            // Переход по клику на цифру (только на предыдущие или текущий)
+            stepNumbers.forEach(num => {
+                num.addEventListener('click', () => {
+                    const stepIndex = parseInt(num.getAttribute('data-step'), 10);
+                    if (!isNaN(stepIndex) && stepIndex <= currentStep && stepIndex >= 0) {
+                        currentStep = stepIndex;
+                        updateGroundingUI();
+                        // Если мы перешли на незавершённый шаг, кнопка "Продолжить" должна быть видна
+                        if (currentStep < steps.length) {
+                            nextBtn.classList.remove('hidden');
+                            nextBtn.textContent = 'Продолжить';
+                            nextBtn.classList.remove('secondary');
+                        } else {
+                            // уже завершено — но мы не должны сюда попасть, т.к. stepIndex <= currentStep
+                        }
+                    }
+                });
+            });
+
+            nextBtn.addEventListener('click', () => {
+                if (currentStep < steps.length - 1) {
+                    currentStep++;
+                    updateGroundingUI();
+                } else if (currentStep === steps.length - 1) {
+                    currentStep++;
+                    updateGroundingUI();
+                } else {
+                    switchScreen('home');
+                }
+            });
+
+            window.addEventListener('beforeunload', () => {
+                stopBreathing();
+            });
+        })();
+    </script>
+</body>
+</html>
