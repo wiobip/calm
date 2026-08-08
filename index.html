@@ -3,319 +3,415 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Спокойствие • Паническая атака</title>
+    <title>Спокойствие • Glitch lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        * {
+        /* ===== Глобальные переменные и сброс ===== */
+        *, *::before, *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
+        :root {
+            --bg: #FFFFFF;
+            --surface: #F5F7F3;
+            --text-primary: #2D3E30;
+            --text-secondary: #5D6D60;
+            --accent: #5C7A5E;
+            --accent-light: rgba(92, 122, 94, 0.15);
+            --border: rgba(92, 122, 94, 0.25);
+            --shadow: 0 12px 30px rgba(92, 122, 94, 0.08);
+            --radius: clamp(1.5rem, 5vw, 2rem);
+            --transition: 0.25s ease;
+        }
+
         body {
-            font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            background: linear-gradient(160deg, #E0F7FA 0%, #B3E5FC 50%, #81D4FA 100%);
+            background: var(--bg);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 300;
+            color: var(--text-primary);
+            line-height: 1.6;
             min-height: 100vh;
             min-height: 100dvh;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 16px;
-            color: #0A3A5A;
+            padding: clamp(0.75rem, 3vw, 1.5rem);
+            padding: clamp(0.75rem, 3vw, 1.5rem) env(safe-area-inset-right) clamp(0.75rem, 3vw, 1.5rem) env(safe-area-inset-left);
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
-            line-height: 1.4;
             user-select: none;
             -webkit-tap-highlight-color: transparent;
             -webkit-text-size-adjust: 100%;
         }
 
-        #app {
-            width: 100%;
-            max-width: 400px;
+        /* ===== Логотип ===== */
+        .brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.6rem, 5vw, 2rem);
+            font-weight: 500;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: block;
+            text-align: center;
+            margin-bottom: clamp(1rem, 3vw, 1.5rem);
+            transition: opacity var(--transition);
+            cursor: pointer;
+        }
+        .brand:active {
+            opacity: 0.6;
         }
 
+        /* ===== Обёртка приложения ===== */
+        #app {
+            width: 100%;
+            max-width: 420px;
+            margin: 0 auto;
+        }
+
+        /* ===== Карточка экрана ===== */
         .screen {
             display: none;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
             text-align: center;
-            gap: 20px;
-            background: rgba(255, 255, 255, 0.75);
-            border-radius: 36px;
-            padding: 28px 20px;
-            box-shadow: 0 20px 40px rgba(2, 119, 189, 0.12), 0 8px 20px rgba(0,0,0,0.05);
+            gap: clamp(1rem, 3vw, 1.5rem);
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: clamp(1.25rem, 4vw, 2rem) clamp(1rem, 3vw, 1.5rem);
+            box-shadow: var(--shadow);
             animation: appear 0.5s ease;
             transition: opacity 0.3s ease, transform 0.3s ease;
+            width: 100%;
         }
-
         .screen.active {
             display: flex;
         }
 
         @keyframes appear {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+            from { opacity: 0; transform: translateY(12px); }
+            to   { opacity: 1; transform: translateY(0); }
         }
 
+        /* ===== Типографика ===== */
         h1 {
-            font-size: 2.2rem;
-            font-weight: 700;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 500;
+            font-size: clamp(2rem, 7vw, 2.6rem);
+            color: var(--text-primary);
             letter-spacing: -0.3px;
-            color: #0277BD;
             line-height: 1.2;
-            margin-bottom: -4px;
+            margin-bottom: -0.25rem;
         }
 
         .subtitle {
-            font-size: 1rem;
-            color: #0A3A5A;
-            opacity: 0.8;
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+            color: var(--text-secondary);
+            font-weight: 350;
             max-width: 280px;
-            font-weight: 450;
-            line-height: 1.5;
+            line-height: 1.6;
         }
 
+        /* ===== Кнопки ===== */
         .btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             width: 100%;
-            background: linear-gradient(135deg, #29B6F6, #0288D1);
-            color: white;
-            border: none;
+            background: var(--accent-light);
+            color: var(--accent);
+            border: 1px solid rgba(92, 122, 94, 0.3);
             border-radius: 60px;
-            padding: 18px 20px;
-            font-size: 1.25rem;
-            font-weight: 600;
-            letter-spacing: 0.2px;
+            padding: clamp(0.8rem, 2.5vw, 1rem) clamp(1rem, 3vw, 1.5rem);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 500;
+            font-size: clamp(1rem, 2.8vw, 1.1rem);
             cursor: pointer;
-            transition: all 0.2s ease;
-            box-shadow: 0 10px 25px rgba(2, 136, 209, 0.25);
+            transition: all var(--transition);
+            min-height: clamp(48px, 12vw, 58px);
             text-align: center;
-            white-space: nowrap;
-            min-height: 62px;
-            user-select: none;
             -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
         }
-
         .btn:active {
             transform: scale(0.97);
-            box-shadow: 0 5px 15px rgba(2,136,209,0.2);
-            opacity: 0.9;
+            opacity: 0.8;
         }
 
         .btn.secondary {
-            background: rgba(255, 255, 255, 0.85);
-            color: #0277BD;
-            box-shadow: 0 8px 18px rgba(0,0,0,0.05);
-            border: 1px solid rgba(255,255,255,0.9);
-            font-weight: 600;
-        }
-
-        .btn.secondary:active {
-            background: rgba(255,255,255,0.95);
-        }
-
-        .icon-btn {
             background: rgba(255, 255, 255, 0.7);
-            border: none;
+            border-color: var(--border);
+            color: var(--text-secondary);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        }
+
+        /* ===== Кнопка-иконка "назад" ===== */
+        .icon-btn {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid var(--border);
             border-radius: 50%;
-            width: 48px;
-            height: 48px;
+            width: clamp(44px, 12vw, 48px);
+            height: clamp(44px, 12vw, 48px);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.6rem;
+            font-size: clamp(1.4rem, 4vw, 1.6rem);
             cursor: pointer;
-            color: #0277BD;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.04);
-            transition: 0.2s;
+            color: var(--text-secondary);
+            transition: all var(--transition);
             align-self: flex-start;
-            margin-bottom: -8px;
+            margin-bottom: -0.25rem;
             -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            flex-shrink: 0;
         }
         .icon-btn:active {
+            transform: scale(0.92);
             background: rgba(255,255,255,0.9);
-            transform: scale(0.93);
         }
 
-        /* Дыхательный круг */
+        /* ===== Дыхательный круг ===== */
         .breath-wrapper {
             position: relative;
-            width: 44vmin;
-            height: 44vmin;
-            max-width: 180px;
-            max-height: 180px;
-            min-width: 130px;
-            min-height: 130px;
-            margin: 4px 0 4px;
+            width: clamp(130px, 44vmin, 180px);
+            height: clamp(130px, 44vmin, 180px);
+            margin: 0.5rem 0;
         }
 
         .breath-circle {
             width: 100%;
             height: 100%;
-            background: radial-gradient(circle at 30% 30%, rgba(41, 182, 246, 0.5), rgba(2, 119, 189, 0.2));
             border-radius: 50%;
-            box-shadow: 0 0 40px rgba(41, 182, 246, 0.4), inset 0 0 20px rgba(255,255,255,0.9);
+            background: radial-gradient(circle at 30% 30%, rgba(92, 122, 94, 0.35), rgba(92, 122, 94, 0.10));
+            box-shadow: 0 0 40px rgba(92, 122, 94, 0.15), inset 0 0 20px rgba(255,255,255,0.8);
             display: flex;
             align-items: center;
             justify-content: center;
             will-change: transform;
+            transition: transform 0.5s cubic-bezier(0.4, 0.0, 0.2, 1);
         }
 
         .breath-timer {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: #0A3A5A;
-            background: rgba(255,255,255,0.75);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 7vw, 2.8rem);
+            font-weight: 600;
+            color: var(--text-primary);
+            background: rgba(255,255,255,0.7);
             border-radius: 50%;
-            width: 72px;
-            height: 72px;
+            width: clamp(56px, 18vw, 72px);
+            height: clamp(56px, 18vw, 72px);
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.04);
         }
 
         .phase-text {
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: #0277BD;
-            text-transform: uppercase;
-            letter-spacing: 1.2px;
-            margin-top: 4px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.2rem, 4vw, 1.4rem);
+            font-weight: 500;
+            color: var(--accent);
+            letter-spacing: 0.4px;
+            margin-top: -0.25rem;
         }
 
         .cycle-counter {
-            font-size: 0.95rem;
-            font-weight: 500;
-            opacity: 0.75;
-            margin-top: -8px;
+            font-size: clamp(0.8rem, 2.2vw, 0.95rem);
+            font-weight: 400;
+            color: var(--text-secondary);
+            opacity: 0.8;
+            margin-top: -0.5rem;
         }
 
-        /* ---------- 5-4-3-2-1 обновлённый ---------- */
+        /* ===== 5-4-3-2-1 ===== */
         .grounding-container {
             width: 100%;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 24px;
+            gap: clamp(1rem, 3vw, 1.5rem);
         }
 
         .steps-numbers {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 12px;
+            gap: clamp(8px, 2.5vw, 12px);
             flex-wrap: wrap;
         }
 
         .step-num {
-            width: 44px;
-            height: 44px;
+            width: clamp(38px, 11vw, 44px);
+            height: clamp(38px, 11vw, 44px);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.5rem;
-            font-weight: 700;
-            background: rgba(255,255,255,0.7);
-            color: #0277BD;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.3rem, 4.5vw, 1.6rem);
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.7);
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
             cursor: pointer;
-            transition: all 0.2s ease;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
-            border: none;
-            outline: none;
-            -webkit-tap-highlight-color: transparent;
+            transition: all var(--transition);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            touch-action: manipulation;
         }
-
+        .step-num:active {
+            transform: scale(0.92);
+        }
         .step-num.active-step {
-            background: #0288D1;
+            background: var(--accent);
             color: white;
-            transform: scale(1.1);
-            box-shadow: 0 6px 18px rgba(2,136,209,0.3);
+            border-color: var(--accent);
+            transform: scale(1.08);
+            box-shadow: 0 6px 16px rgba(92, 122, 94, 0.25);
         }
-
         .step-num.done-step {
-            background: #B3E5FC;
-            color: #01579B;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            background: rgba(92, 122, 94, 0.15);
+            color: var(--accent);
+            border-color: rgba(92, 122, 94, 0.2);
         }
-
         .step-num.future-step {
+            opacity: 0.4;
             cursor: default;
-            opacity: 0.5;
             pointer-events: none;
         }
 
         .instruction-box {
             width: 100%;
-            background: rgba(255,255,255,0.8);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
             border-radius: 24px;
-            padding: 24px 18px;
-            text-align: center;
-            font-size: 1.2rem;
-            font-weight: 500;
-            line-height: 1.5;
-            color: #0A3A5A;
-            box-shadow: 0 8px 20px rgba(2,119,189,0.06);
+            padding: clamp(1rem, 3vw, 1.5rem) clamp(0.9rem, 2.5vw, 1.25rem);
+            font-weight: 400;
+            font-size: clamp(1rem, 3vw, 1.15rem);
+            line-height: 1.6;
+            color: var(--text-primary);
+            box-shadow: 0 6px 16px rgba(92, 122, 94, 0.04);
+            border: 1px solid rgba(255,255,255,0.5);
             word-break: break-word;
         }
-
         .instruction-box strong {
-            color: #01579B;
-            font-weight: 700;
+            color: var(--accent);
+            font-weight: 600;
         }
 
-        .hidden {
-            display: none !important;
+        /* ===== Футер ===== */
+        .footer {
+            margin-top: clamp(1.5rem, 4vw, 2rem);
+            font-size: clamp(0.7rem, 2vw, 0.85rem);
+            color: var(--text-secondary);
+            text-align: center;
+            opacity: 0.7;
+            font-weight: 300;
+            letter-spacing: 0.2px;
+            border-top: 1px solid var(--border);
+            padding-top: clamp(1rem, 3vw, 1.5rem);
+            width: 100%;
+            max-width: 420px;
+            padding-left: env(safe-area-inset-left);
+            padding-right: env(safe-area-inset-right);
         }
 
+        /* ===== Дополнительная адаптивность для очень маленьких экранов ===== */
         @media (max-width: 400px) {
             .screen {
-                padding: 24px 16px;
-                gap: 16px;
-            }
-            h1 {
-                font-size: 1.9rem;
+                gap: 0.9rem;
+                padding: 1rem 0.9rem;
             }
             .breath-wrapper {
-                width: 46vmin;
-                height: 46vmin;
-                min-width: 120px;
-                min-height: 120px;
+                width: clamp(110px, 40vmin, 140px);
+                height: clamp(110px, 40vmin, 140px);
             }
             .breath-timer {
-                font-size: 2.2rem;
-                width: 64px;
-                height: 64px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.8rem;
             }
             .step-num {
-                width: 40px;
-                height: 40px;
-                font-size: 1.3rem;
+                width: 34px;
+                height: 34px;
+                font-size: 1.2rem;
+            }
+            .btn {
+                min-height: 44px;
+                font-size: 0.95rem;
+                padding: 0.7rem 0.9rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .screen {
+                padding: 0.8rem 0.7rem;
+                gap: 0.7rem;
+                border-radius: 1.5rem;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+            .subtitle {
+                font-size: 0.8rem;
+            }
+            .breath-wrapper {
+                width: 100px;
+                height: 100px;
+            }
+            .breath-timer {
+                width: 44px;
+                height: 44px;
+                font-size: 1.5rem;
+            }
+            .phase-text {
+                font-size: 1rem;
+            }
+            .step-num {
+                width: 30px;
+                height: 30px;
+                font-size: 1rem;
             }
             .instruction-box {
-                font-size: 1.1rem;
-                padding: 20px 16px;
+                font-size: 0.9rem;
+                padding: 0.8rem;
             }
+            .btn {
+                font-size: 0.85rem;
+                min-height: 40px;
+                padding: 0.6rem 0.8rem;
+            }
+            .icon-btn {
+                width: 36px;
+                height: 36px;
+                font-size: 1.2rem;
+            }
+        }
+
+        /* ===== Утилиты ===== */
+        .hidden {
+            display: none !important;
         }
     </style>
 </head>
 <body>
+
+    <a href="#" class="brand" id="logoBrand" onclick="switchScreen('home')">Glitch lab</a>
+
     <div id="app">
-        <!-- Главный экран -->
+        <!-- ======== Главный экран ======== -->
         <div id="home" class="screen active">
-            <h1>🌊 Всё хорошо</h1>
+            <h1>🌿 Всё хорошо</h1>
             <p class="subtitle">Это безопасно. Это скоро пройдёт.<br>Выберите способ вернуть контроль.</p>
             <button class="btn" id="goBreathing">🧘 Дыхание «Квадрат»</button>
-            <button class="btn secondary" id="goGrounding">🌿 Техника 5-4-3-2-1</button>
+            <button class="btn secondary" id="goGrounding">🌱 Техника 5-4-3-2-1</button>
         </div>
 
-        <!-- Дыхание -->
+        <!-- ======== Дыхание ======== -->
         <div id="breathing" class="screen">
             <button class="icon-btn" id="backFromBreath">←</button>
             <h1>Дыхание «Квадрат»</h1>
@@ -330,7 +426,7 @@
             <button class="btn" id="toggleBreathBtn">▶ Начать</button>
         </div>
 
-        <!-- 5-4-3-2-1 -->
+        <!-- ======== 5-4-3-2-1 ======== -->
         <div id="grounding" class="screen">
             <button class="icon-btn" id="backFromGround">←</button>
             <h1>5-4-3-2-1</h1>
@@ -350,19 +446,17 @@
         </div>
     </div>
 
+    <div class="footer">
+        © Glitch lab — амулеты, которые соединяют миры.
+    </div>
+
     <script>
         (function() {
             const homeScreen = document.getElementById('home');
             const breathScreen = document.getElementById('breathing');
             const groundScreen = document.getElementById('grounding');
 
-            // Навигация
-            document.getElementById('goBreathing').addEventListener('click', () => switchScreen('breathing'));
-            document.getElementById('goGrounding').addEventListener('click', () => switchScreen('grounding'));
-            document.getElementById('backFromBreath').addEventListener('click', () => switchScreen('home'));
-            document.getElementById('backFromGround').addEventListener('click', () => switchScreen('home'));
-
-            function switchScreen(id) {
+            window.switchScreen = function(id) {
                 [homeScreen, breathScreen, groundScreen].forEach(s => s.classList.remove('active'));
                 if (id === 'home') {
                     homeScreen.classList.add('active');
@@ -376,9 +470,14 @@
                     groundScreen.classList.add('active');
                     resetGrounding();
                 }
-            }
+            };
 
-            // ---------- Дыхание ----------
+            document.getElementById('goBreathing').addEventListener('click', () => window.switchScreen('breathing'));
+            document.getElementById('goGrounding').addEventListener('click', () => window.switchScreen('grounding'));
+            document.getElementById('backFromBreath').addEventListener('click', () => window.switchScreen('home'));
+            document.getElementById('backFromGround').addEventListener('click', () => window.switchScreen('home'));
+
+            // ========== Дыхание ==========
             const breathCircle = document.getElementById('breathCircle');
             const breathTimerEl = document.getElementById('breathTimer');
             const phaseLabel = document.getElementById('phaseLabel');
@@ -417,7 +516,7 @@
                 currentCycle = 0;
             }
 
-            function applyPhase(phase, secondsLeft = PHASE_SEC) {
+            function applyPhase(phase, secondsLeft) {
                 if (phase === 0) {
                     breathCircle.style.transition = 'none';
                     breathCircle.style.transform = 'scale(1)';
@@ -437,7 +536,6 @@
                     breathCircle.style.transition = 'none';
                     breathCircle.style.transform = 'scale(1)';
                 }
-
                 phaseLabel.textContent = phases[phase];
                 breathTimerEl.textContent = secondsLeft;
             }
@@ -474,7 +572,6 @@
                     }
                     cycleCounter.textContent = `Цикл ${currentCycle} из ${TOTAL_CYCLES}`;
                 }
-
                 applyPhase(currentPhase, PHASE_SEC);
                 startCountdown(PHASE_SEC);
             }
@@ -490,11 +587,11 @@
                 breathInterval = setInterval(nextPhase, PHASE_SEC * 1000);
             }
 
-            toggleBtn.addEventListener('click', () => {
+            toggleBtn.addEventListener('click', function() {
                 if (breathInterval) {
                     stopBreathing();
                     resetBreathUI();
-                } else if (toggleBtn.textContent.includes('Заново')) {
+                } else if (this.textContent.includes('Заново')) {
                     resetBreathUI();
                     startBreathing();
                 } else {
@@ -502,7 +599,7 @@
                 }
             });
 
-            // ---------- 5-4-3-2-1 ----------
+            // ========== 5-4-3-2-1 ==========
             const stepNumbers = document.querySelectorAll('#stepNumbers .step-num');
             const groundingText = document.getElementById('groundingText');
             const nextBtn = document.getElementById('nextGroundStep');
@@ -549,26 +646,22 @@
                 }
             }
 
-            // Переход по клику на цифру (только на предыдущие или текущий)
             stepNumbers.forEach(num => {
-                num.addEventListener('click', () => {
-                    const stepIndex = parseInt(num.getAttribute('data-step'), 10);
+                num.addEventListener('click', function() {
+                    const stepIndex = parseInt(this.getAttribute('data-step'), 10);
                     if (!isNaN(stepIndex) && stepIndex <= currentStep && stepIndex >= 0) {
                         currentStep = stepIndex;
                         updateGroundingUI();
-                        // Если мы перешли на незавершённый шаг, кнопка "Продолжить" должна быть видна
                         if (currentStep < steps.length) {
                             nextBtn.classList.remove('hidden');
                             nextBtn.textContent = 'Продолжить';
                             nextBtn.classList.remove('secondary');
-                        } else {
-                            // уже завершено — но мы не должны сюда попасть, т.к. stepIndex <= currentStep
                         }
                     }
                 });
             });
 
-            nextBtn.addEventListener('click', () => {
+            nextBtn.addEventListener('click', function() {
                 if (currentStep < steps.length - 1) {
                     currentStep++;
                     updateGroundingUI();
@@ -576,11 +669,11 @@
                     currentStep++;
                     updateGroundingUI();
                 } else {
-                    switchScreen('home');
+                    window.switchScreen('home');
                 }
             });
 
-            window.addEventListener('beforeunload', () => {
+            window.addEventListener('beforeunload', function() {
                 stopBreathing();
             });
         })();
